@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>Кыргыз адабиятынын залкарлары</title>
+<meta name="claude:search" content="Interactive cinematic documentary-style presentation in Kyrgyz about writers Chingiz Aitmatov and Alykul Osmonov. 14 scenes with parallax mountains, animated world map, timelines and a speech-text mode. Also known as a university presentation on Kyrgyz literature.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--fg:#f1e9dc;--gold:#d4a85a;--dim:#a99f8f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;color:var(--fg);font-family:'PT Serif',Georgia,serif;overflow:hidden}
+#stage{position:relative;height:100%;max-width:calc(100vh*16/9);aspect-ratio:auto;margin:auto;width:100%;overflow:hidden;background:var(--bg)}
+@media(min-aspect-ratio:16/9){#stage{width:calc(100vh*16/9)}}
+svg#bg{position:absolute;inset:-6%;width:112%;height:112%}
+.L{transition:transform 3.2s cubic-bezier(.2,.7,.2,1);will-change:transform}
+#l1,#l2,#l3{display:none}.fl{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-120px)}to{transform:translateY(1050px)}}#l1,#d1{transform:translate(calc(var(--x)*.3px),calc(var(--s)*1px))}#l2,#d2{transform:translate(calc(var(--x)*.8px),calc(var(--s)*2px))}#l3,#d3{transform:translate(calc(var(--x)*1.6px),calc(var(--s)*4px))}
+#sky{transition:filter 2s}
+.ray{animation:ray 9s ease-in-out infinite alternate;transform-origin:70% 0}
+@keyframes ray{from{opacity:.25;transform:rotate(-4deg)}to{opacity:.7;transform:rotate(5deg)}}
+.cloud{animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(130%)}}
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.75)),linear-gradient(90deg,rgba(0,0,0,.65),transparent 60%);pointer-events:none;transition:opacity 1.5s}
+#grain{position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 .5px,transparent .5px 3px)}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .7s;z-index:20}
+#sc{position:absolute;inset:0;padding:7% 8%;display:flex;flex-direction:column;justify-content:center;z-index:5}
+.k{font:600 clamp(10px,1.1vw,15px)/1 system-ui,sans-serif;letter-spacing:.4em;color:var(--gold);margin-bottom:2vh;opacity:0;animation:up 1.2s .3s forwards}
+h1,h2{font-weight:700;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(26px,5.2vw,78px);max-width:62%;clip-path:inset(0 100% 0 0);animation:wipe 1.6s .5s cubic-bezier(.7,0,.2,1) forwards}
+h1{font-size:clamp(28px,6.4vw,96px);text-align:center;letter-spacing:.06em;clip-path:inset(0 50% 0 50%);animation:open 3s 1.2s cubic-bezier(.7,0,.2,1) forwards}
+.sub{font-style:italic;font-size:clamp(14px,2vw,28px);color:var(--gold);text-align:center;margin-top:3vh;opacity:0;animation:up 2s 3.4s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}@keyframes open{to{clip-path:inset(-5% 0 -5% 0)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.line{width:0;height:1px;background:var(--gold);margin:3vh 0;animation:grow 1.6s 1s forwards}@keyframes grow{to{width:min(30%,260px)}}
+.big{font-size:clamp(40px,11vw,170px);font-weight:700;color:transparent;-webkit-text-stroke:1px rgba(212,168,90,.7);line-height:1;opacity:0;animation:up 1.8s .8s forwards}
+.f{display:flex;gap:2vw;align-items:baseline;max-width:48%;margin:1.1vh 0;opacity:0;animation:up 1s calc(1.2s + var(--i)*.35s) forwards}
+.f b{color:var(--gold);font-size:clamp(12px,1.7vw,24px);min-width:22%;font-weight:400}.f span{font-size:clamp(12px,1.55vw,22px);color:#e4dac9;line-height:1.35}
+.lay-r{align-items:flex-end;text-align:right}.lay-r h2,.lay-r .f{max-width:50%}.lay-r .f{flex-direction:row-reverse}
+.lay-c{align-items:center;text-align:center}.lay-c h2{max-width:90%}.lay-c .f{max-width:70%}
+.lay-b{justify-content:flex-end}
+.lay-w .f{max-width:100%;display:inline-flex;width:31%;flex-direction:column;gap:.5vh;margin-right:1.5%;vertical-align:top}
+.lay-w h2{max-width:90%}.lay-w .f b{min-width:0}
+.cols{display:grid;grid-template-columns:1fr 1px 1fr;gap:3vw;margin-top:3vh}.cols i{background:var(--gold);opacity:.5}
+.cols div{font-size:clamp(12px,1.5vw,21px);line-height:1.5;opacity:0;animation:up 1.2s 1.4s forwards}.cols h3{color:var(--gold);font-size:clamp(16px,2.4vw,34px);margin-bottom:1vh}
+.pt{position:absolute;right:7%;top:12%;width:26%;aspect-ratio:3/4;border:1px solid var(--gold);display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#2a231b,#0d0b09);box-shadow:0 30px 80px #000;opacity:0;animation:up 2s .6s forwards;z-index:4}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt em{font-size:clamp(40px,9vw,130px);color:rgba(212,168,90,.35);font-style:normal}
+.pt:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,230,180,.25) 50%,transparent 60%);animation:sweep 6s 2s infinite;transform:translateX(-100%)}
+@keyframes sweep{to{transform:translateX(100%)}}
+#map{position:absolute;right:4%;top:18%;width:46%;opacity:.95;z-index:4}
+#map .arc{stroke-dasharray:300;stroke-dashoffset:300;animation:dash 3s calc(1s + var(--i)*.5s) forwards}@keyframes dash{to{stroke-dashoffset:0}}
+#map text{fill:#e4dac9;font:4px system-ui}
+#ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:1.4vh 3vw;z-index:30;font:12px system-ui,sans-serif;opacity:.0;transition:opacity .5s}
+#stage:hover #ui,#stage.touch #ui{opacity:1}
+#ui button{background:rgba(0,0,0,.45);border:1px solid rgba(212,168,90,.5);color:var(--fg);padding:7px 12px;font:inherit;letter-spacing:.15em;cursor:pointer;border-radius:2px}
+#ui button:hover{background:var(--gold);color:#000}
+#pg{flex:1;height:2px;background:rgba(255,255,255,.15)}#pg i{display:block;height:100%;width:0;background:var(--gold);transition:width 1s}
+#no{color:var(--gold);letter-spacing:.2em;min-width:56px}
+#sp{position:absolute;inset:auto 0 0 0;height:62%;background:rgba(10,9,8,.96);border-top:1px solid var(--gold);z-index:25;transform:translateY(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);padding:3vh 8% 7vh;overflow:auto}
+#sp.on{transform:none}#sp h4{color:var(--gold);letter-spacing:.3em;font:600 12px system-ui;margin-bottom:2vh}#sp p{font-size:clamp(14px,1.8vw,22px);line-height:1.7;max-width:900px}
+@media(max-width:700px){#sc{padding:8% 6%}h2,.f,.lay-r h2,.lay-r .f{max-width:100%}.pt{width:34%;opacity:.5}#map{width:90%;top:auto;bottom:16%}.lay-w .f{width:100%}.cols{grid-template-columns:1fr}.cols i{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="--x:0;--s:0">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0" stop-color="#16202b"/><stop id="s1" offset=".55" stop-color="#c98f58"/><stop id="s2" offset="1" stop-color="#f0cf98"/></linearGradient>
+<linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8f99"/><stop offset="1" stop-color="#3b3a3d"/></linearGradient>
+<linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4a4a"/><stop offset="1" stop-color="#15191a"/></linearGradient>
+<linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f1a"/><stop offset="1" stop-color="#050504"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff3d0"/><stop offset=".25" stop-color="#ffd99a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd99a" stop-opacity="0"/></radialGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<g id="sky"><rect width="1600" height="900" fill="url(#sk)"/><circle id="su" cx="1050" cy="430" r="380" fill="#ffe3ae" opacity=".55" filter="url(#bl)" style="transition:all 1.5s"/>
+<g class="ray"><path d="M1050 430 L1500 0 L1700 0Z" fill="#ffe3ae" opacity=".18"/><path d="M1050 430 L900 0 L1100 0Z" fill="#ffe3ae" opacity=".12"/></g>
+<g filter="url(#bl)" opacity=".5"><ellipse class="cloud" cx="300" cy="200" rx="260" ry="34" fill="#fff"/><ellipse class="cloud" style="animation-delay:-25s" cx="700" cy="120" rx="320" ry="28" fill="#fff"/></g></g>
+<g class="L" id="l1"><path d="M-100 560 L120 360 L220 430 L420 250 L560 400 L760 300 L960 470 L1180 330 L1380 440 L1700 280 L1700 900 L-100 900Z" fill="url(#m1)"/>
+<path d="M420 250 L470 310 L430 300 L400 330Z M1700 280 L1600 330 L1640 320Z M760 300 L800 350 L760 340 L730 360Z" fill="#f4f1ea" opacity=".85"/></g>
+<g class="L" id="l2"><path d="M-100 700 L180 520 L360 610 L620 480 L860 640 L1100 520 L1400 650 L1700 530 L1700 900 L-100 900Z" fill="url(#m2)"/></g>
+<g class="L" id="l3"><path d="M-100 820 L200 720 L480 800 L800 730 L1150 810 L1450 740 L1700 800 L1700 900 L-100 900Z" fill="url(#m3)"/>
+<g fill="#050604"><path d="M120 790 l18 -90 l18 90z M165 800 l14 -70 l14 70z M1380 800 l20 -100 l20 100z M1430 805 l15 -75 l15 75z"/></g></g>
+<g id="dyn"></g></svg>
+<div id="shade"></div><div id="grain"></div>
+<main id="sc"></main>
+<div id="sp"><h4>БАЯНДАМА</h4><p id="spt"></p></div>
+<div id="fade"></div>
+<div id="ui"><button id="pv">←</button><span id="no"></span><div id="pg"><i></i></div><button id="bs">БАЯНДАМА</button><button id="ms">♪ МУЗЫКА</button><button id="fs">⛶</button><button id="nx">→</button></div>
+</div>
+<script>
+const S=[
+{l:'t',h1:'КЫРГЫЗ АДАБИЯТЫНЫН ЗАЛКАРЛАРЫ',sub:'Чыңгыз Айтматов жана Алыкул Осмонов',
+ s:'Урматтуу окутуучу жана курдаштар! Бүгүн мен кыргыз адабиятынын эки улуу өкүлү — Чыңгыз Айтматов менен Алыкул Осмонов жөнүндө баяндайм. Бири прозанын, экинчиси поэзиянын чокусуна чыккан. Алардын сөзү тоолордой бекем, булактай таза. Келиңиздер, ушул эки залкардын жашоосу жана мурасы менен таанышалы.'},
+{l:'b',k:'КЫРГЫЗСТАН',t:'Тоо, сөз жана эл',f:[['Тоолор','Ала-Тоо менен Теңир-Тоонун аймагы'],['Сөз','Манас эпосунан тартып, жазма адабиятка чейин'],['Мурас','Адабият — элдин эстутуму']],
+ s:'Кыргызстан — көк асман, зоболоңдуу тоолор жана кең жайлоолордун өлкөсү. Бул жердин табияты кыргыз элинин руханий дүйнөсүн калыптандырган. Эл оозеки адабиятын, айрыкча Манас эпосун кылымдар бою сактап келген. Жазма адабият XX кылымда өнүгүп, анын эң таланттуу өкүлдөрү болуп Айтматов менен Осмонов саналат.'},
+{l:'p',pi:0,k:'ПРОЗА',t:'Чыңгыз Айтматов',big:'1928–2008',f:[['1928','Талас өрөөнүндөгү Шекер айылында туулган'],['Дүйнөлүк жазуучу','Чыгармалары көптөгөн тилдерге которулган'],['2008','Нюрнберг шаарында дүйнөдөн кайткан']],
+ s:'Чыңгыз Айтматов 1928-жылы Талас өрөөнүндөгү Шекер айылында туулган. Ал кыргыз адабиятын дүйнөгө таанытты. Анын повесттери жана романдары көптөгөн тилдерге которулган. Айтматов адамдын тагдыры, абийири жана эл эстутуму жөнүндө жазган. 2008-жылы Германиянын Нюрнберг шаарында дүйнөдөн кайткан.'},
+{l:'r',k:'ЧЫҢГЫЗ АЙТМАТОВ',t:'Балалыгы жана үй-бүлөсү',f:[['Шекер','Талас өрөөнүндөгү туулган айыл'],['Апасы','Нагима — үй-бүлөнүн таянычы'],['1937','Атасы Төрөкул камалган'],['Согуш жылдары','Эрте чоңойуп, айылда иштеген']],
+ s:'Айтматовдун балалыгы Шекер айылында өткөн. Бул — Талас өрөөнүндөгү кичинекей айыл. Апасы Нагима үй-бүлөнүн таянычы болгон. 1937-жылы атасы Төрөкул камалып, үй-бүлө оор күндөрдү башынан өткөргөн. Ошол жылдардагы кыйынчылыктар жазуучунун көз карашына терең таасир эткен. Согуш мезгилинде жаш Чыңгыз эрте чоңойуп, айылдагы жумуштарга катышкан.'},
+{l:'w',k:'ЧЫҢГЫЗ АЙТМАТОВ',t:'Жазуучунун калыптанышы',f:[['1953','Фрунзедеги айыл чарба институтун аяктаган'],['1956–1958','Москвада Горький атындагы Адабият институтунда окуган'],['1958','«Жамийла» повести жарык көргөн']],
+ s:'Айтматов мектептен кийин Фрунзедеги айыл чарба институтунда окуган. 1953-жылы окууну аяктап, зоотехник болуп иштеген. Ошол эле мезгилде аңгеме жазып баштаган. 1956-жылдан 1958-жылга чейин Москвадагы Горький атындагы Адабият институтунда билимин улаган. 1958-жылы «Жамийла» повести жарык көрүп, ага кеңири даңк алып келген.'},
+{l:'w',k:'ЧЫГАРМАЛАР',t:'Айтматовдун чыгармалары',f:[['«Жамийла» · 1958','Сүйүү жана эркиндик жөнүндөгү лирикалык повесть'],['«Биринчи мугалим» · 1962','Айылга билим алып келген Дүйшөндүн жолу'],['«Саманчынын жолу» · 1963','Адамдын абийири жана жашоонун маңызы'],['«Ак кеме» · 1970','Баланын таза дүйнөсү жана катаал чындык'],['«Кылым карытар бир күн» · 1980','Эстутум, тарых жана адамдын жоопкерчилиги']],
+ s:'Бул жерде беш негизги чыгарманы кыскача айтам. «Жамийла» — сүйүү жана эркиндик тууралуу повесть. «Биринчи мугалим» — айылга билим алып келген Дүйшөндүн окуясы. «Саманчынын жолу» — адамдын абийири жөнүндө ой жүгүрткөн чыгарма. «Ак кеме» — баланын таза дүйнөсү менен катаал чындыктын кагылышуусу. «Кылым карытар бир күн» — эстутум, тарых жана адамдын жоопкерчилиги тууралуу роман.'},
+{l:'m',k:'ДҮЙНӨЛҮК ТААНЫЛУУ',t:'Дүйнөгө жол',f:[['Которуулар','Көптөгөн тилдерге чыккан'],['Темалар','Эстутум, абийир, адам жана табият']],
+ s:'Айтматовдун чыгармалары дүйнөнүн көптөгөн тилдерине которулган. «Жамийла» француз тилине которулгандан кийин Европада кеңири таанылган. Анын темалары — эстутум, абийир, адам менен табияттын байланышы — ар бир элге түшүнүктүү. Ошондуктан Айтматов кыргыз эли менен дүйнөнүн ортосундагы көпүрө болуп калды.'},
+{l:'p',pi:1,r:1,k:'ПОЭЗИЯ',t:'Алыкул Осмонов',big:'1915–1950',f:[['1915','Кыргыз жеринде туулган'],['1950','35 жашында дүйнөдөн кайткан'],['Мааниси','Кыргыз поэзиясынын классиги']],
+ s:'Алыкул Осмонов 1915-жылы туулуп, 1950-жылы 35 жашында дүйнөдөн кайткан. Жашоосу кыска болсо да, ал кыргыз поэзиясына чоң салым кошкон. Анын ыр саптары жөнөкөй, жылуу жана элге жакын. Көптөгөн ырлары обонго айланып, эл арасында жашап келет.'},
+{l:'r',k:'АЛЫКУЛ ОСМОНОВ',t:'Балалыгы жана өмүр жолу',f:[['Балалык','Эрте жетим калып, оор турмушту көргөн'],['Умтулуу','Билимге болгон дайыма умтулуу'],['Сыноо','Турмуш ырларына чындык берген']],
+ s:'Алыкул эрте жетим калып, балалыгы оор өткөн. Бирок ал билимге умтулуп, окуусун токтотпогон. Китеп окуу жана сөздүн кооздугун сезүү ага ошол жылдары жуккан. Турмуштун сыноолору анын ырларына чындык жана жылуулук берген.'},
+{l:'b',k:'АЛЫКУЛ ОСМОНОВ',t:'Чыгармачылык жолу',f:[['Башталышы','Жаш кезинен ыр жаза баштаган'],['Өзгөчөлүгү','Жөнөкөй тил, терең сезим'],['Жаңылык','Кыргыз ырына жаңы обон алып келген']],
+ s:'Алыкул Осмонов ыр жазууну жаш кезинен баштаган. Анын поэзиясы жөнөкөй тилде, бирок терең сезим менен жазылган. Ал кыргыз ырына жаңы маани, жаңы обон алып келген. Анын ырларында жүрөктүн үнү угулат.'},
+{l:'c',k:'ПОЭЗИЯ',t:'Алыкулдун поэзиясы',f:[['Мекен','Туулган жерге сүйүү'],['Табият','Тоо жана жайлоо'],['Сүйүү','Жүрөктүн үнү'],['Сезим','Адамдын ички дүйнөсү'],['Жашоо','Күн сайын көрүнгөн кооздук'],['Тагдыр','Адам жана заман'],['Достук','Ишеним жана ак ниет']],
+ s:'Алыкулдун поэзиясынын негизги темалары — Мекен, табият, сүйүү, адамдын сезимдери, жашоо, тагдыр жана достук. Ал Мекенин жүрөгү менен сүйгөн. Табиятты тирүү нерседей сүрөттөгөн. Сүйүү жана достук жөнүндөгү саптары бүгүн да жаштарга жакын.'},
+{l:'r',k:'КОТОРМО',t:'Котормочулук ишмердүүлүгү',f:[['Котормо','Орус жана дүйнөлүк классиктер'],['Мисал','Пушкин, Лермонтов'],['Салым','Кыргыз адабий тилинин байышы']],
+ s:'Осмонов акын гана эмес, котормочу да болгон. Ал орус жана дүйнөлүк классиктердин чыгармаларын кыргыз тилине которгон, мисалы Пушкин менен Лермонтовдун ырларын. Бул иш кыргыз окурмандарына дүйнөлүк адабиятты ачып берди. Ошол эле учурда кыргыз адабий тилинин байышына өбөлгө түздү.'},
+{l:'v',k:'САЛЫШТЫРУУ',t:'Эки залкар — бир адабият',cols:[['Чыңгыз Айтматов','Проза · философия · адамдын тагдыры · дүйнөлүк адабият'],['Алыкул Осмонов','Поэзия · сезим · табият · Мекен · сөздүн кооздугу']],
+ s:'Айтматов менен Осмонов ар кимиси өз жолу менен барган. Айтматов прозада адамдын тагдырын жана философиялык суроолорду көтөрдү, чыгармалары дүйнөгө тарады. Осмонов поэзияда сезимди, табиятты жана Мекенди ыр менен айтты. Экөө тең кыргыз тилин байытып, элдин руханий дүйнөсүн бекемдеген. Ошондуктан алар — бир адабияттын эки бийик чокусу.'},
+{l:'c',k:'МУРАС',t:'Мурас жана муундарга өрнөк',f:[['Жаштарга','Окуу, ойлонуу, өз тилин сыйлоо'],['Коомго','Абийир жана адамгерчилик'],['Келечекке','Кыргыз адабиятынын өнүгүшү']],
+ s:'Айтматов менен Осмоновдун чыгармалары бүгүн да актуалдуу. Алар жаштарды окууга, ойлонууга жана өз тилин сыйлоого үйрөтөт. Абийир, адамгерчилик жана Мекенге болгон сүйүү — алардын негизги сабактары. Кыргыз адабиятынын келечеги ушул мурасты сактоодо жана өнүктүрүүдө.'},
+{l:'f',q:'«Сөз жашаса — эл жашайт».',a:'Чыңгыз Айтматов · Алыкул Осмонов',th:'Көңүл бурганыңыздар үчүн рахмат!',
+ s:'Урматтуу угуучулар! Сөз жашаса — эл жашайт. Айтматов менен Осмонов өз сөзү аркылуу кыргыз элинин жүзүн дүйнөгө көрсөттү. Алардын мурасы бизге аманат. Көңүл бурганыңыздар үчүн чоң рахмат!'}
+];
+const P=['img/aitmatov.jpg','img/osmonov.jpg'];
+const sc=document.getElementById('sc'),bg=document.getElementById('bg'),st=document.getElementById('stage');
+let i=0,busy=false;
+const hue=[0,-8,-20,15,-12,25,-30,10,-18,35,-5,20,-25,8,40];
+function mapSVG(){const C=[['Бишкек',74.6,42.9],['Москва',37.6,55.8],['Париж',2.3,48.9],['Берлин',13.4,52.5],['Нью-Йорк',-74,40.7],['Дели',77.2,28.6],['Токио',139.7,35.7]];
+ const xy=c=>[c[1]+180,90-c[2]];let g='';for(let a=0;a<=360;a+=30)g+=`<path d="M${a} 0V180" stroke="#d4a85a" stroke-opacity=".15" stroke-width=".3"/>`;for(let b=0;b<=180;b+=30)g+=`<path d="M0 ${b}H360" stroke="#d4a85a" stroke-opacity=".15" stroke-width=".3"/>`;
+ const o=xy(C[0]);C.slice(1).forEach((c,n)=>{const p=xy(c);g+=`<path class="arc" style="--i:${n}" d="M${o}Q${(o[0]+p[0])/2} ${Math.min(o[1],p[1])-25} ${p}" fill="none" stroke="#f0cf98" stroke-width=".7"/>`});
+ C.forEach(c=>{const p=xy(c);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#d4a85a"/><text x="${p[0]+2.5}" y="${p[1]-2}">${c[0]}</text>`});
+ return `<svg id="map" viewBox="0 0 360 180">${g}</svg>`}
+function render(){const d=S[i];let h='';
+ if(d.l=='t')h=`<h1>${d.h1}</h1><div class="sub">${d.sub}</div>`;
+ else if(d.l=='f')h=`<h2 style="max-width:90%;font-style:italic">${d.q}</h2><div class="line"></div><div class="k" style="animation-delay:2s">${d.a}</div><div class="sub" style="animation-delay:3.5s;font-style:normal;color:var(--fg)">${d.th}</div>`;
+ else{h=`<div class="k">${d.k}</div><h2>${d.t}</h2><div class="line"></div>`;
+  if(d.big)h+=`<div class="big">${d.big}</div>`;
+  if(d.f)h+=d.f.map((f,n)=>`<div class="f" style="--i:${n}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+  if(d.cols)h+=`<div class="cols"><div><h3>${d.cols[0][0]}</h3>${d.cols[0][1]}</div><i></i><div><h3>${d.cols[1][0]}</h3>${d.cols[1][1]}</div></div>`;
+  if(d.l=='p')h+=`<div class="pt"><em>${d.pi?'А.О.':'Ч.А.'}</em><img src="${P[d.pi]}" alt="" onerror="this.remove()"></div>`;
+  if(d.l=='m')h+=mapSVG();}
+ sc.className='lay-'+d.l;sc.innerHTML=h;
+ document.getElementById('spt').textContent=d.s;
+ document.getElementById('no').textContent=String(i+1).padStart(2,'0')+' / '+S.length;
+ document.querySelector('#pg i').style.width=((i+1)/S.length*100)+'%';
+ paint(i);bg.style.setProperty('--x',(i-7)*-14);bg.style.setProperty('--s',-i*3);
+ document.getElementById('sky').style.filter=`brightness(1)`;
+ document.getElementById('shade').style.opacity=d.l=='t'||d.l=='f'?.55:1;}
+function go(n){if(busy||n<0||n>=S.length)return;busy=true;const f=document.getElementById('fade');f.style.opacity=1;
+ setTimeout(()=>{i=n;render();f.style.opacity=(i==S.length-1)?.0:0;busy=false},700)}
+const sp=document.getElementById('sp');
+function sw(){sp.classList.toggle('on')}
+function full(){try{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen()}catch(e){}}
+// audio: generated ambient drone (no external files)
+let ac,on=false,nodes=[];
+function music(){const b=document.getElementById('ms');
+ if(!on){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const m=ac.createGain();m.gain.value=0;m.gain.linearRampToValueAtTime(.12,ac.currentTime+3);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=500;lp.connect(m);m.connect(ac.destination);
+  [55,82.4,110,164.8,220].forEach((f,n)=>{const o=ac.createOscillator();o.type=n%2?'triangle':'sine';o.frequency.value=f;
+   const g=ac.createGain();g.gain.value=.3/(n+1);const l=ac.createOscillator();l.frequency.value=.05+n*.03;const lg=ac.createGain();lg.gain.value=.12/(n+1);l.connect(lg);lg.connect(g.gain);
+   o.connect(g);g.connect(lp);o.start();l.start();nodes.push(o,l)});nodes.m=m;on=true;b.textContent='♪ ӨЧҮРҮҮ'}
+ else{nodes.m.gain.linearRampToValueAtTime(0,ac.currentTime+1);const n=nodes.slice();setTimeout(()=>n.forEach(o=>{try{o.stop()}catch(e){}}),1200);nodes=[];on=false;b.textContent='♪ МУЗЫКА'}}
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.getElementById('bs').onclick=sw;document.getElementById('fs').onclick=full;document.getElementById('ms').onclick=music;
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' '||e.key=='PageDown'){e.preventDefault();go(i+1)}else if(e.key=='ArrowLeft'||e.key=='PageUp')go(i-1);else if(e.key=='f'||e.key=='F')full();else if(e.key=='b'||e.key=='B')sw();else if(e.key=='Escape')sp.classList.remove('on')});
+let tx=0;addEventListener('touchstart',e=>{st.classList.add('touch');tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(i+(dx<0?1:-1))});
+st.addEventListener('mousemove',e=>{const r=e.clientX/innerWidth-.5;bg.style.setProperty('--x',(i-7)*-14+r*-60)});
+const B=[
+{p:['#16202b','#c98f58','#f0cf98'],u:[1050,430,380,'#ffe3ae'],c:['#7d8590','#3e4850','#141816'],s:1,a:[250,140,60],e:''},
+{p:['#3a7fb8','#8fc4e0','#e9f2e2'],u:[300,200,260,'#fff6d8'],c:['#6f8f86','#3e6b4a','#1f4a2a'],s:1,a:[200,100,50],e:'yurt'},
+{p:['#1a140e','#5a4630','#a58a62'],u:[800,350,300,'#e8d2a0'],c:['#6b5a44','#3d3023','#1a130c'],s:0,a:[150,100,50],e:''},
+{p:['#4a2a1c','#d2793f','#f4b872'],u:[1250,520,300,'#ffb066'],c:['#8a5a3c','#5a3524','#24130c'],s:0,a:[110,80,40],e:'vil'},
+{p:['#0a0e18','#1d2538','#3a3a40'],u:[1100,640,260,'#ffc766'],c:['#202838','#141a28','#0a0d14'],s:0,a:[120,70,30],e:'desk'},
+{p:['#07161a','#12363c','#27544f'],u:[400,300,200,'#7fd6c8'],c:['#1c4a4c','#10303a','#081a1e'],s:0,a:[190,110,50],e:'fog'},
+{p:['#02040c','#0a1630','#16294d'],u:[800,200,120,'#9fc2ff'],c:['#101c36','#0a1226','#05080f'],s:0,a:[120,80,40],e:'stars'},
+{p:['#1b222c','#5b6b7c','#b5c0c9'],u:[1250,260,150,'#f4f6fb'],c:['#9aa6b3','#5a6a78','#222a32'],s:1,a:[280,160,60],e:'stars'},
+{p:['#3a3228','#8a7a5e','#c9bfa6'],u:[800,500,200,'#efe6cf'],c:['#8f8672','#5f5848','#2c271e'],s:0,a:[100,70,40],e:'snow'},
+{p:['#6fb1d8','#bfe0d8','#f1f0d0'],u:[600,300,300,'#fffbe0'],c:['#8fb7a0','#5a9a78','#2c6648'],s:1,a:[220,120,60],e:'lake'},
+{p:['#5a2410','#e0742c','#f6c777'],u:[900,500,340,'#ffd08a'],c:['#a35a2e','#6d3a1a','#2e170a'],s:0,a:[180,110,60],e:'leaves'},
+{p:['#0d0906','#2a1c12','#4e3724'],u:[1100,620,300,'#ffc766'],c:['#2a1c12','#1a110a','#0a0705'],s:0,a:[40,30,20],e:'books'},
+{p:['#2a1a2e','#6a5a7a','#c9a07a'],u:[400,420,240,'#ffb27a'],c:['#6d5a6e','#443a52','#1a1522'],s:1,a:[220,120,50],e:'twin'},
+{p:['#150f2a','#3a2a5a','#8a5a7a'],u:[800,350,260,'#d4b0ff'],c:['#3a2a5a','#241a3c','#0d0818'],s:1,a:[220,120,60],e:'stars'},
+{p:['#1d6aa8','#f2a65a','#ffe6b0'],u:[800,380,420,'#fff0c0'],c:['#8fa0b4','#4a6a78','#14241c'],s:1,a:[300,160,60],e:'lake'}];
+function mk(sd){let r=sd*9301+49297;return()=>(r=(r*9301+49297)%233280)/233280}
+function R(sd,base,amp,n){const q=mk(sd);let d=`M-100 900L-100 ${base}`;for(let k=0;k<=n;k++)d+=`L${-100+k*1800/n} ${base-amp*q()}`;return d+'L1700 900Z'}
+function ex(b,q){const e=b.e;let s='';
+ if(e=='stars')for(let n=0;n<110;n++)s+=`<circle cx="${q()*1600}" cy="${q()*480}" r="${.6+q()*1.6}" fill="#fff" opacity="${.3+q()*.7}"/>`;
+ if(e=='yurt')s+='<rect y="800" x="-100" width="1800" height="100" fill="#3f7a3c"/><path d="M1040 805a60 55 0 0 1 120 0z" fill="#efe4cc"/><rect x="1040" y="805" width="120" height="30" fill="#d9ccb0"/><path d="M1090 835v-28h20v28z" fill="#7a3b1c"/>';
+ if(e=='vil'){s+='<rect y="810" x="-100" width="1800" height="100" fill="#1a0d08"/>';for(let n=0;n<7;n++){const x=120+n*210+q()*40;s+=`<rect x="${x}" y="760" width="90" height="60" fill="#1a0d08"/><path d="M${x-8} 762L${x+45} 720L${x+98} 762z" fill="#0e0704"/>${n%3==1?`<rect x="${x+35}" y="780" width="16" height="16" fill="#ffc766"/>`:''}`}}
+ if(e=='desk'){s+='<rect y="790" x="-100" width="1800" height="140" fill="#1a1008"/><path d="M480 800H940L1000 870H420z" fill="#e8dcc0" opacity=".85"/>';for(let n=0;n<5;n++)s+=`<path d="M${500-n*10} ${815+n*11}H${920+n*10}" stroke="#3a2a1a" stroke-width="2"/>`;s+='<circle cx="1100" cy="700" r="230" fill="#ffc766" opacity=".3" filter="url(#bl)"/>'}
+ if(e=='books'){for(let x=0;x<1600;x+=44){const h=120+q()*170;s+=`<rect x="${x}" y="${900-h}" width="40" height="${h}" fill="hsl(${10+q()*40},40%,${16+q()*10}%)"/>`}s+='<circle cx="1100" cy="620" r="260" fill="#ffc766" opacity=".25" filter="url(#bl)"/>'}
+ if(e=='fog')for(let n=0;n<4;n++)s+=`<ellipse cx="${200+n*400}" cy="${700+q()*80}" rx="380" ry="50" fill="#cfeee8" opacity=".18" filter="url(#bl)"/>`;
+ if(e=='snow'||e=='leaves')for(let n=0;n<70;n++)s+=`<circle class="fl" cx="${q()*1600}" cy="${q()*300}" r="${e=='snow'?1.5+q()*3:3+q()*4}" fill="${e=='snow'?'#fff':['#e0742c','#b8401a','#f2b24a'][n%3]}" opacity=".8" style="animation-delay:-${q()*9}s;animation-duration:${7+q()*6}s"/>`;
+ if(e=='lake'){s+=`<rect x="-100" y="770" width="1800" height="140" fill="${b.p[1]}" opacity=".85"/>`;for(let n=0;n<8;n++)s+=`<path d="M${q()*1500} ${790+n*14}h${60+q()*160}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`}
+ if(e=='twin')s+='<circle cx="400" cy="420" r="260" fill="#ffb27a" opacity=".4" filter="url(#bl)"/><circle cx="1200" cy="420" r="260" fill="#7fa8ff" opacity=".35" filter="url(#bl)"/><path d="M800 0V900" stroke="#d4a85a" stroke-opacity=".4"/>';
+ return s}
+function paint(k){const b=B[k],g=id=>document.getElementById(id);b.p.forEach((c,n)=>g('s'+n).setAttribute('stop-color',c));
+ const su=g('su');su.setAttribute('cx',b.u[0]);su.setAttribute('cy',b.u[1]);su.setAttribute('r',b.u[2]);su.setAttribute('fill',b.u[3]);
+ const q=mk(k+3),base=[560,700,820],nn=[9,12,16];let h='';
+ [0,1,2].forEach(L=>{h+=`<g class="L" id="d${L+1}"><path d="${R(k*7+L,base[L],b.a[L],nn[L])}" fill="${b.c[L]}" ${b.s&&L==0?'stroke="#fff" stroke-opacity=".6" stroke-width="3"':''}/>${L==2?ex(b,q):''}</g>`});
+ g('dyn').innerHTML=h}
+render();
+</script>
+</body>
+</html>
